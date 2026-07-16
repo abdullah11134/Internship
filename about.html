@@ -41,21 +41,43 @@
         </div>
     </div>
 
-    <!-- Dark Navbar -->
+    <!-- Dark Navbar (Mobile Responsive) -->
     <nav class="bg-slate-800 text-white shadow-sm sticky top-0 z-50 border-b border-slate-700">
         <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
                 <div class="lg:hidden font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                
+                <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8 text-sm">
                     <a href="index.html" class="hover:text-orange-500 py-5 font-semibold transition">Home</a>
                     <a href="about.html" class="text-orange-500 border-b-2 border-orange-500 py-5 font-semibold transition">About Us</a>
-                    <!-- Updated to assets.html -->
                     <a href="assets.html" class="hover:text-orange-500 py-5 font-semibold transition">Explore Assets</a>
                     <a href="how-it-works.html" class="hover:text-orange-500 py-5 font-semibold transition">How it Works</a>
                 </div>
+                
+                <!-- Desktop CTA -->
                 <div class="hidden md:flex items-center space-x-4">
                     <a href="app.html" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 font-bold transition uppercase text-sm tracking-wider">Login / Dashboard</a>
                 </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700 pb-4 shadow-lg absolute w-full left-0 z-40">
+            <div class="flex flex-col px-4 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">Home</a>
+                <a href="about.html" class="block px-3 py-3 text-orange-500 font-semibold border-b border-slate-700">About Us</a>
+                <a href="assets.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">Explore Assets</a>
+                <a href="how-it-works.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">How it Works</a>
+                <a href="app.html" class="block px-3 py-3 mt-4 text-center bg-orange-500 hover:bg-orange-600 text-white font-bold transition uppercase tracking-wider rounded">Login / Dashboard</a>
             </div>
         </div>
     </nav>
@@ -63,7 +85,7 @@
     <!-- Page Header -->
     <div class="bg-slate-800 py-16">
         <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
-            <h1 class="text-6xl font-heading text-white uppercase tracking-wider" data-aos="fade-right" data-aos-duration="1000">About Us</h1>
+            <h1 class="text-5xl md:text-6xl font-heading text-white uppercase tracking-wider" data-aos="fade-right" data-aos-duration="1000">About Us</h1>
             <p class="text-orange-500 mt-2 font-semibold" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">Home / About Us</p>
         </div>
     </div>
@@ -83,7 +105,7 @@
                     <p class="text-gray-600 leading-relaxed">To provide a transparent, fraud-free ecosystem where retail investors can buy fractional shares of verified physical assets with complete peace of mind.</p>
                 </div>
                 
-                <!-- Our Technology Card (Border updated to Orange) -->
+                <!-- Our Technology Card -->
                 <div class="bg-gray-50 p-10 border-l-4 border-orange-500 shadow-sm hover:shadow-md transition" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
                     <h3 class="text-3xl font-heading mb-4 text-slate-800 uppercase">Our Technology</h3>
                     <p class="text-gray-600 leading-relaxed">Powered by On-Chain Governance and Automated Market Makers (AMM) to provide instant liquidity and democratic management of real-world assets.</p>
@@ -93,7 +115,7 @@
         </div>
     </section>
 
-    <!-- AOS Animation Script Setup -->
+    <!-- AOS Animation & Mobile Menu Script Setup -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         // Initialize AOS
@@ -102,6 +124,16 @@
             offset: 100, // Trigger point offset
             mirror: true // Elements animate out when scrolling past them
         });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if(mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
     </script>
 </body>
 </html>
