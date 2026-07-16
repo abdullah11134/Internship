@@ -5,18 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlexiProp - How It Works</title>
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
-    <!-- AOS Animation CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <script>
@@ -29,7 +25,6 @@
 </head>
 <body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
 
-    <!-- Top Contact Bar -->
     <div class="bg-white hidden lg:flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto w-full" data-aos="fade-down" data-aos-duration="800">
         <div class="flex items-center">
             <span class="text-4xl font-heading tracking-widest text-gray-900 uppercase">FLEXIPROP<br><span class="text-xs text-gray-500 tracking-normal block -mt-2 font-sans font-semibold">ASSET TOKENIZATION</span></span>
@@ -41,26 +36,41 @@
         </div>
     </div>
 
-    <!-- Dark Navbar -->
     <nav class="bg-slate-800 text-white shadow-sm sticky top-0 z-50 border-b border-slate-700">
         <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <div class="lg:hidden font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                <div class="font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                
                 <div class="hidden md:flex space-x-8 text-sm">
                     <a href="index.html" class="hover:text-orange-500 py-5 font-semibold transition">Home</a>
                     <a href="about.html" class="hover:text-orange-500 py-5 font-semibold transition">About Us</a>
-                    <!-- Updated Link -->
                     <a href="assets.html" class="hover:text-orange-500 py-5 font-semibold transition">Explore Assets</a>
                     <a href="how-it-works.html" class="text-orange-500 border-b-2 border-orange-500 py-5 font-semibold">How it Works</a>
                 </div>
+                
                 <div class="hidden md:flex items-center space-x-4">
                     <a href="app.html" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 font-bold transition uppercase text-sm tracking-wider">Login / Dashboard</a>
                 </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700 pb-4 shadow-lg absolute w-full left-0 z-40">
+            <div class="flex flex-col px-4 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">Home</a>
+                <a href="about.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">About Us</a>
+                <a href="assets.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">Explore Assets</a>
+                <a href="how-it-works.html" class="block px-3 py-3 text-orange-500 font-semibold border-b border-slate-700">How it Works</a>
+                <a href="app.html" class="block px-3 py-3 mt-4 text-center bg-orange-500 hover:bg-orange-600 text-white font-bold transition uppercase tracking-wider rounded">Login / Dashboard</a>
             </div>
         </div>
     </nav>
 
-    <!-- Page Header -->
     <div class="bg-slate-800 py-16">
         <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
             <h1 class="text-6xl font-heading text-white uppercase tracking-wider" data-aos="fade-right" data-aos-duration="1000">How It Works</h1>
@@ -68,7 +78,6 @@
         </div>
     </div>
 
-    <!-- Diagram Section -->
     <section class="py-20 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4">
             
@@ -78,10 +87,8 @@
                 <p class="text-lg text-gray-500">Visualizing how a massive physical asset is divided into liquid, tradeable digital shares using Smart Contracts.</p>
             </div>
 
-            <!-- CSS Flowchart Container -->
             <div class="flex flex-col items-center w-full mt-10 relative">
                 
-                <!-- Level 1: The Root Asset -->
                 <div class="bg-slate-800 text-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-sm text-center border-b-4 border-orange-500 relative z-10 hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-duration="800">
                     <div class="bg-orange-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 -mt-14 border-4 border-gray-50 shadow-lg">
                         <i class="fas fa-building text-white text-2xl"></i>
@@ -90,21 +97,17 @@
                     <p class="text-gray-300 text-sm">A physical real-world asset (e.g., Commercial Plaza) valued at <strong class="text-white">Rs. 50,000,000</strong>.</p>
                 </div>
 
-                <!-- Vertical Line Down -->
                 <div class="h-12 w-1 bg-orange-500 hidden md:block" data-aos="fade-in" data-aos-delay="200"></div>
                 <i class="fas fa-arrow-down text-orange-500 text-2xl my-4 md:hidden" data-aos="fade-in" data-aos-delay="200"></i>
 
-                <!-- Level 2: Tokenization Engine (Theme Updated) -->
                 <div class="bg-slate-800 text-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-lg text-center border-b-4 border-orange-500 relative z-10 hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
                     <div class="bg-orange-500 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 -mt-12 border-4 border-gray-50 shadow">
                         <i class="fas fa-code text-white text-xl"></i>
                     </div>
                     <h3 class="text-2xl font-heading tracking-wide uppercase mb-2">2. Smart Contract Protocol</h3>
-                    <!-- Updated text-white here -->
                     <p class="text-gray-300 text-sm">The asset's ownership is digitized on the blockchain and split equally into <strong class="bg-slate-900 border border-slate-600 px-2 py-1 rounded text-white">5,000 RWA Tokens</strong> (Rs. 10,000 each).</p>
                 </div>
 
-                <!-- Branching Lines -->
                 <div class="hidden md:flex flex-col items-center w-full max-w-4xl" data-aos="fade-in" data-aos-delay="400">
                     <div class="h-10 w-1 bg-orange-500"></div>
                     <div class="w-full h-1 bg-orange-500 rounded"></div>
@@ -120,43 +123,32 @@
                     <i class="fas fa-arrow-down text-2xl mt-1"></i>
                 </div>
 
-                <!-- Level 3: Fractional Investors -->
                 <div class="flex flex-col md:flex-row justify-center items-stretch w-full max-w-5xl gap-6 z-10 relative px-4">
                     
-                    <!-- Investor A -->
                     <div class="bg-slate-800 text-white border-b-4 border-orange-500 p-6 rounded-xl shadow-2xl text-center flex-1 hover:-translate-y-2 transition duration-300 relative" data-aos="fade-up" data-aos-delay="500">
-                        <!-- Updated icon color to orange -->
                         <i class="fas fa-user text-4xl text-orange-500 mb-4"></i>
                         <h4 class="font-heading text-xl uppercase mb-1">Retail Investor A</h4>
                         <p class="text-sm text-gray-400 mb-4">Purchases 10 Tokens</p>
-                        <!-- Ensured price is white -->
                         <div class="bg-slate-900 border border-slate-700 text-white text-lg font-bold py-2 rounded-lg">Rs. 100,000</div>
                     </div>
                     
-                    <!-- Investor B (You) -->
                     <div class="bg-slate-800 text-white border-b-4 border-orange-500 p-6 rounded-xl shadow-2xl text-center flex-1 hover:-translate-y-2 transition duration-300 relative transform md:-translate-y-4" data-aos="fade-up" data-aos-delay="600">
                         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow">You</div>
-                        <!-- Icon already orange -->
                         <i class="fas fa-user-tie text-4xl text-orange-500 mb-4 mt-2"></i>
                         <h4 class="font-heading text-xl uppercase mb-1">Retail Investor B</h4>
                         <p class="text-sm text-gray-400 mb-4">Purchases 1 Token</p>
-                        <!-- Updated price to white -->
                         <div class="bg-slate-900 border border-slate-700 text-white text-lg font-bold py-2 rounded-lg">Rs. 10,000</div>
                     </div>
                     
-                    <!-- Investor C -->
                     <div class="bg-slate-800 text-white border-b-4 border-orange-500 p-6 rounded-xl shadow-2xl text-center flex-1 hover:-translate-y-2 transition duration-300 relative" data-aos="fade-up" data-aos-delay="700">
-                        <!-- Updated icon color to orange -->
                         <i class="fas fa-users text-4xl text-orange-500 mb-4"></i>
                         <h4 class="font-heading text-xl uppercase mb-1">Institutional Buyer</h4>
                         <p class="text-sm text-gray-400 mb-4">Purchases 100 Tokens</p>
-                        <!-- Ensured price is white -->
                         <div class="bg-slate-900 border border-slate-700 text-white text-lg font-bold py-2 rounded-lg">Rs. 1,000,000</div>
                     </div>
 
                 </div>
 
-                <!-- Converging Lines -->
                 <div class="hidden md:flex flex-col items-center w-full max-w-4xl mt-6" data-aos="fade-in" data-aos-delay="800">
                     <div class="w-full flex justify-between px-16">
                         <div class="h-10 w-1 bg-orange-500"></div>
@@ -172,20 +164,15 @@
                     <i class="fas fa-arrow-down text-2xl mt-1"></i>
                 </div>
 
-                <!-- Level 4: The Final Output -->
                 <div class="bg-slate-800 text-white p-8 rounded-xl shadow-2xl w-full max-w-3xl text-center border-b-4 border-orange-500 relative z-10 flex flex-col md:flex-row gap-8 hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="900" data-aos-duration="800">
                     
-                    <!-- Yield Outcome -->
                     <div class="flex-1 md:border-r border-slate-600 pb-6 md:pb-0 md:pr-6 flex flex-col items-center justify-center">
-                        <!-- Updated icon color to orange -->
                         <i class="fas fa-coins text-5xl text-orange-500 mb-4 drop-shadow-md"></i>
                         <h3 class="text-2xl font-heading tracking-wide uppercase mb-3">Passive Monthly Yield</h3>
                         <p class="text-gray-300 text-sm leading-relaxed">Rent generated by the physical asset is automatically distributed to investors' wallets based on their token share.</p>
                     </div>
                     
-                    <!-- Liquidity Outcome -->
                     <div class="flex-1 pt-6 md:pt-0 md:pl-6 flex flex-col items-center justify-center">
-                        <!-- Updated icon color to orange -->
                         <i class="fas fa-exchange-alt text-5xl text-orange-500 mb-4 drop-shadow-md"></i>
                         <h3 class="text-2xl font-heading tracking-wide uppercase mb-3">Instant AMM Exit</h3>
                         <p class="text-gray-300 text-sm leading-relaxed">Don't want to hold? Sell your shares back to the Liquidity Pool instantly anytime without finding a buyer.</p>
@@ -197,7 +184,6 @@
         </div>
     </section>
 
-    <!-- AOS Animation Script Setup -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         // Initialize AOS
@@ -205,6 +191,14 @@
             once: false, // Animation triggers every time you scroll
             offset: 100, // Trigger point offset
             mirror: true // Elements animate out when scrolling past them
+        });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
     </script>
 </body>
