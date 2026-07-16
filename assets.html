@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexiProp - Explore Assets</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Oswald', 'sans-serif'], } }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-white hidden lg:flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto w-full" data-aos="fade-down" data-aos-duration="800">
+        <div class="flex items-center">
+            <span class="text-4xl font-heading tracking-widest text-gray-900 uppercase">FLEXIPROP<br><span class="text-xs text-gray-500 tracking-normal block -mt-2 font-sans font-semibold">ASSET TOKENIZATION</span></span>
+        </div>
+        <div class="flex space-x-8 text-sm">
+            <div class="flex items-center"><i class="fas fa-phone text-orange-500 text-2xl mr-3"></i><div><span class="text-gray-500 block text-xs">Call Us</span><span class="font-bold">+92 (800) 555-1234</span></div></div>
+            <div class="flex items-center"><i class="fas fa-envelope text-orange-500 text-2xl mr-3"></i><div><span class="text-gray-500 block text-xs">Email Us</span><span class="font-bold">info@flexiprop.com</span></div></div>
+            <div class="flex items-center"><i class="fas fa-clock text-orange-500 text-2xl mr-3"></i><div><span class="text-gray-500 block text-xs">Opening Hours</span><span class="font-bold">Mon-Fri: 9:00 AM - 6:00 PM</span></div></div>
+        </div>
+    </div>
+
+    <!-- Dark Navbar -->
+    <nav class="bg-slate-800 text-white shadow-sm sticky top-0 z-50 border-b border-slate-700">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="lg:hidden font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                <div class="hidden md:flex space-x-8 text-sm">
+                    <a href="index.html" class="hover:text-orange-500 py-5 font-semibold transition">Home</a>
+                    <a href="about.html" class="hover:text-orange-500 py-5 font-semibold transition">About Us</a>
+                    <a href="assets.html" class="text-orange-500 border-b-2 border-orange-500 py-5 font-semibold transition">Explore Assets</a>
+                    <a href="how-it-works.html" class="hover:text-orange-500 py-5 font-semibold transition">How it Works</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="app.html" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 font-bold transition uppercase text-sm tracking-wider">Login / Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-slate-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+            <h1 class="text-6xl font-heading text-white uppercase tracking-wider" data-aos="fade-right" data-aos-duration="1000">Explore Assets</h1>
+            <p class="text-orange-500 mt-2 font-semibold" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">Home / Assets</p>
+        </div>
+    </div>
+
+    <!-- Assets Grid Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <!-- Asset Class Filter Bar -->
+            <div class="mb-10 bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4" data-aos="fade-up" data-aos-duration="800">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-filter text-orange-500"></i>
+                    <span class="font-bold text-slate-800 uppercase text-sm tracking-wider">Filter by Asset Class:</span>
+                </div>
+                
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterAssets('all')" id="btn-all" class="filter-btn bg-orange-500 text-white px-5 py-2 text-sm font-bold uppercase transition">
+                        All Assets
+                    </button>
+                    <button onclick="filterAssets('real-estate')" id="btn-real-estate" class="filter-btn bg-gray-100 text-gray-600 hover:bg-slate-800 hover:text-white px-5 py-2 text-sm font-bold uppercase transition">
+                        <i class="fas fa-building mr-1"></i> Real Estate
+                    </button>
+                    <button onclick="filterAssets('energy')" id="btn-energy" class="filter-btn bg-gray-100 text-gray-600 hover:bg-slate-800 hover:text-white px-5 py-2 text-sm font-bold uppercase transition">
+                        <i class="fas fa-solar-panel mr-1"></i> Energy
+                    </button>
+                    <button onclick="filterAssets('agriculture')" id="btn-agriculture" class="filter-btn bg-gray-100 text-gray-600 hover:bg-slate-800 hover:text-white px-5 py-2 text-sm font-bold uppercase transition">
+                        <i class="fas fa-tractor mr-1"></i> Agriculture
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10" id="assets-grid">
+                
+                <!-- ================= REAL ESTATE CARDS ================= -->
+                <div class="asset-card real-estate bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="House" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-orange-500 text-white font-bold text-xs uppercase px-3 py-1 shadow">Real Estate</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Bahria Town Estate</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Phase 8, Rawalpindi</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 10,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">12% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card real-estate bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Apartment" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-slate-800 text-white font-bold text-xs uppercase px-3 py-1 shadow">Real Estate</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">DHA Luxury Apts</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Phase 2, Islamabad</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 15,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">10.5% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card real-estate bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" alt="Commercial Building" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-orange-500 text-white font-bold text-xs uppercase px-3 py-1 shadow">Commercial</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">DAO Corporate Plaza</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Bahria Town, Rawalpindi</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 25,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">14% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <!-- ================= ENERGY CARDS ================= -->
+                <div class="asset-card energy bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Solar Panels" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-blue-500 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-sun mr-1"></i> Energy</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Bahawalpur Solar Farm</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Cholistan, Punjab</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 20,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">16% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card energy bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=600&q=80" alt="Wind Turbines" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-blue-500 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-wind mr-1"></i> Energy</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Jhimpir Wind Project</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Thatta, Sindh</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 15,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">15.5% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card energy bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80" alt="Rooftop Solar" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-blue-500 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-solar-panel mr-1"></i> Energy</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Lahore Rooftop Pool</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Gulberg, Lahore</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 10,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">14% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <!-- ================= AGRICULTURE CARDS ================= -->
+                <div class="asset-card agriculture bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Farm Field" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-green-600 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-leaf mr-1"></i> Agriculture</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Chakwal Olive Orchard</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Pothohar Plateau</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 25,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">18% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card agriculture bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80" alt="Citrus Farm" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-green-600 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-lemon mr-1"></i> Agriculture</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Sargodha Citrus Farm</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Bhalwal, Sargodha</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 15,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">15% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+                <div class="asset-card agriculture bg-white shadow-lg border border-gray-100 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80" alt="Wheat Field" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-0 left-0 bg-green-600 text-white font-bold text-xs uppercase px-3 py-1 shadow"><i class="fas fa-seedling mr-1"></i> Agriculture</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-heading text-2xl mb-2 uppercase text-slate-800">Punjab Wheat Tract</h3>
+                        <p class="text-gray-500 text-sm mb-6"><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i> Faisalabad District</p>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-6">
+                            <div><p class="text-xs text-gray-500 uppercase font-semibold">Min. Inv</p><p class="font-bold text-xl">Rs. 10,000</p></div>
+                            <div class="text-right"><p class="text-xs text-gray-500 uppercase font-semibold">Yield</p><p class="font-bold text-orange-500 text-xl">12.5% / yr</p></div>
+                        </div>
+                        <a href="app.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Invest Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AOS Animation & Filter Logic Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: false, 
+            offset: 100, 
+            mirror: true 
+        });
+
+        // Filter Functionality
+        function filterAssets(category) {
+            // Get all cards and buttons
+            const cards = document.querySelectorAll('.asset-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Hide/Show Cards based on category
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Update Active Button Styling
+            buttons.forEach(btn => {
+                // Reset all buttons to inactive state
+                btn.classList.remove('bg-orange-500', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+
+            // Set clicked button to active state
+            const activeBtn = document.getElementById('btn-' + category);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-100', 'text-gray-600');
+                activeBtn.classList.add('bg-orange-500', 'text-white');
+            }
+        }
+    </script>
+</body>
+</html>
