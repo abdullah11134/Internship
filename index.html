@@ -5,18 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlexiProp - Home</title>
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
-    <!-- AOS Animation CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <script>
@@ -37,7 +33,6 @@
 </head>
 <body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
 
-    <!-- Top Contact Bar (White) -->
     <div class="bg-white hidden lg:flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto w-full" data-aos="fade-down" data-aos-duration="800">
         <div class="flex items-center">
             <span class="text-4xl font-heading tracking-widest text-gray-900 uppercase">FLEXIPROP<br><span class="text-xs text-gray-500 tracking-normal block -mt-2 font-sans font-semibold">ASSET TOKENIZATION</span></span>
@@ -49,45 +44,58 @@
         </div>
     </div>
 
-    <!-- Dark Navbar -->
     <nav class="bg-slate-800 text-white shadow-sm sticky top-0 z-50 border-b border-slate-700">
         <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <div class="lg:hidden font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                <div class="font-heading text-2xl tracking-widest uppercase">FLEXIPROP</div>
+                
                 <div class="hidden md:flex space-x-8 text-sm">
                     <a href="index.html" class="text-orange-500 border-b-2 border-orange-500 py-5 font-semibold">Home</a>
                     <a href="about.html" class="hover:text-orange-500 py-5 font-semibold transition">About Us</a>
                     <a href="assets.html" class="hover:text-orange-500 py-5 font-semibold transition">Explore Assets</a>
                     <a href="how-it-works.html" class="hover:text-orange-500 py-5 font-semibold transition">How it Works</a>
                 </div>
+                
                 <div class="hidden md:flex items-center space-x-4">
                     <a href="app.html" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 font-bold transition uppercase text-sm tracking-wider">Login / Dashboard</a>
                 </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700 pb-4 shadow-lg absolute w-full left-0 z-40">
+            <div class="flex flex-col px-4 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-orange-500 font-semibold border-b border-slate-700">Home</a>
+                <a href="about.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">About Us</a>
+                <a href="assets.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">Explore Assets</a>
+                <a href="how-it-works.html" class="block px-3 py-3 text-white hover:text-orange-500 font-semibold transition border-b border-slate-700">How it Works</a>
+                <a href="app.html" class="block px-3 py-3 mt-4 text-center bg-orange-500 hover:bg-orange-600 text-white font-bold transition uppercase tracking-wider rounded">Login / Dashboard</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero-bg h-screen flex items-center relative">
-        <div class="max-w-screen-2xl mx-auto px-6 md:px-16 w-full z-10">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-16 w-full z-10 pt-16 md:pt-0">
             <div class="max-w-4xl text-center md:text-left">
-                <!-- Heading Animation -->
-                <h1 class="text-5xl md:text-8xl font-heading tracking-wide mb-4 leading-none text-white uppercase" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-5xl md:text-6xl lg:text-8xl font-heading tracking-wide mb-4 leading-none text-white uppercase" data-aos="fade-right" data-aos-duration="1000">
                     UNLOCK THE VALUE <br>
                     <span class="border-b-4 border-orange-500 pb-2 inline-block mt-2">OF REAL ASSETS</span>
                 </h1>
                 
-                <!-- Paragraph Animation -->
-                <p class="text-lg md:text-xl text-gray-300 mb-10 mt-6 leading-relaxed" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
+                <p class="text-base md:text-xl text-gray-300 mb-10 mt-6 leading-relaxed" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
                     The premier Web3 platform in Pakistan for Real Estate, Solar Farms, and Industrial Assets. <br class="hidden md:block"> Are you here to grow your wealth or raise capital?
                 </p>
                 
-                <!-- Buttons Animation -->
                 <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
-                    <a href="#routing-section" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-bold text-sm uppercase transition flex items-center justify-center gap-2">
+                    <a href="#routing-section" class="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto px-8 py-4 font-bold text-sm uppercase transition flex items-center justify-center gap-2">
                         I Want to Invest
                     </a>
-                    <a href="#routing-section" class="bg-transparent border border-white hover:bg-white hover:text-slate-900 text-white px-8 py-4 font-bold text-sm uppercase transition text-center">
+                    <a href="#routing-section" class="bg-transparent border border-white hover:bg-white hover:text-slate-900 text-white w-full sm:w-auto px-8 py-4 font-bold text-sm uppercase transition text-center">
                         I Want to Raise Funds
                     </a>
                 </div>
@@ -95,65 +103,61 @@
         </div>
     </section>
 
-    <!-- USER ROUTING SECTION -->
-    <section id="routing-section" class="py-24 bg-gray-50 border-t border-gray-200 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4">
+    <section id="routing-section" class="py-16 md:py-24 bg-gray-50 border-t border-gray-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
             
-            <div class="text-center mb-16" data-aos="zoom-in" data-aos-duration="800">
+            <div class="text-center mb-12 md:mb-16" data-aos="zoom-in" data-aos-duration="800">
                 <h2 class="text-4xl md:text-5xl font-heading mb-4 uppercase text-slate-800">Choose Your Path</h2>
-                <p class="text-gray-500 mt-6 text-lg">Select how you want to interact with the FlexiProp ecosystem.</p>
+                <div class="w-20 h-1 bg-orange-500 mx-auto"></div>
+                <p class="text-gray-500 mt-6 text-base md:text-lg">Select how you want to interact with the FlexiProp ecosystem.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
                 
-                <!-- Path 1: For Investors -->
-                <div class="bg-white p-10 rounded-xl shadow-lg border-t-4 border-orange-500 hover:shadow-xl transition transform hover:-translate-y-1" data-aos="fade-right" data-aos-duration="1000">
-                    <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-3xl mb-6">
+                <div class="bg-white p-6 md:p-10 rounded-xl shadow-lg border-t-4 border-orange-500 hover:shadow-xl transition transform hover:-translate-y-1" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-2xl md:text-3xl mb-6">
                         <i class="fas fa-wallet"></i>
                     </div>
-                    <h3 class="text-3xl font-heading mb-4 uppercase text-slate-800">For Investors</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed h-20">Start with as little as Rs. 10,000. Buy fractional shares in Real Estate, Solar, or Agriculture and earn monthly yields with instant AMM cash-outs.</p>
+                    <h3 class="text-2xl md:text-3xl font-heading mb-4 uppercase text-slate-800">For Investors</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed md:h-20 text-sm md:text-base">Start with as little as Rs. 10,000. Buy fractional shares in Real Estate, Solar, or Agriculture and earn monthly yields with instant AMM cash-outs.</p>
                     
-                    <!-- Updated to proper Bullet Points -->
                     <ul class="space-y-4 mb-8">
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Low barrier to entry:</strong> Start investing with just Rs. 10,000.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Low barrier to entry:</strong> Start investing with just Rs. 10,000.</span>
                         </li>
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Instant Liquidity:</strong> Cash-out your shares anytime without waiting for a buyer.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Instant Liquidity:</strong> Cash-out your shares anytime without waiting for a buyer.</span>
                         </li>
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Passive Income:</strong> Earn a reliable monthly rental or yield income automatically.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Passive Income:</strong> Earn a reliable monthly rental or yield income automatically.</span>
                         </li>
                     </ul>
 
                     <a href="assets.html" class="block text-center w-full bg-slate-800 hover:bg-orange-500 text-white py-4 font-bold uppercase text-sm transition">Browse Assets to Invest</a>
                 </div>
 
-                <!-- Path 2: For Asset Owners -->
-                <div class="bg-white p-10 rounded-xl shadow-lg border-t-4 border-orange-500 hover:shadow-xl transition transform hover:-translate-y-1" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                    <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-3xl mb-6">
+                <div class="bg-white p-6 md:p-10 rounded-xl shadow-lg border-t-4 border-orange-500 hover:shadow-xl transition transform hover:-translate-y-1" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-2xl md:text-3xl mb-6">
                         <i class="fas fa-city"></i>
                     </div>
-                    <h3 class="text-3xl font-heading mb-4 uppercase text-slate-800">For Asset Owners</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed h-20">Need capital for your next building, solar farm, or factory? Tokenize your asset on our platform and raise funds directly from retail investors.</p>
+                    <h3 class="text-2xl md:text-3xl font-heading mb-4 uppercase text-slate-800">For Asset Owners</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed md:h-20 text-sm md:text-base">Need capital for your next building, solar farm, or factory? Tokenize your asset on our platform and raise funds directly from retail investors.</p>
                     
-                    <!-- Updated to proper Bullet Points -->
                     <ul class="space-y-4 mb-8">
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Raise Capital Faster:</strong> Bypass traditional banks and complex loan approvals.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Raise Capital Faster:</strong> Bypass traditional banks and complex loan approvals.</span>
                         </li>
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Keep Control:</strong> Retain full operational management of your physical assets.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Keep Control:</strong> Retain full operational management of your physical assets.</span>
                         </li>
                         <li class="flex items-start">
                             <div class="h-2 w-2 rounded-full bg-orange-500 mt-2 mr-3 flex-shrink-0"></div>
-                            <span class="text-gray-600 text-sm leading-relaxed"><strong>Retail Access:</strong> Connect directly with thousands of retail and institutional investors.</span>
+                            <span class="text-gray-600 text-sm md:text-base leading-relaxed"><strong>Retail Access:</strong> Connect directly with thousands of retail and institutional investors.</span>
                         </li>
                     </ul>
 
@@ -164,14 +168,21 @@
         </div>
     </section>
 
-    <!-- AOS Animation Script Setup -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         // Initialize AOS
         AOS.init({
-            once: false, // Animation triggers every time you scroll
-            offset: 100, // Trigger point offset
-            mirror: true // Elements animate out when scrolling past them
+            once: false, 
+            offset: 100, 
+            mirror: true 
+        });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
     </script>
 </body>
